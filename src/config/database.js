@@ -1,0 +1,16 @@
+const mongoose = require("mongoose");
+
+async function conectarBanco() {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("✅ Banco de dados conectado!");
+    } catch (erro) {
+        console.error("❌ Erro ao conectar ao banco:");
+        console.error(erro);
+
+        process.exit(1);
+    }
+}
+
+module.exports = conectarBanco;
